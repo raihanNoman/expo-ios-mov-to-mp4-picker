@@ -1,7 +1,7 @@
 {
   "name": "expo-ios-mov-to-mp4-picker",
   "version": "0.1.0",
-  "description": "Pick ios .mov files and import it as .mp4 in expo",
+  "description": "Pick ios .mov file from photos app. Returns a compressed audio and video version of that .mov file. Best used for backend uploads, ai server uploads",
   "main": "build/index.js",
   "types": "build/index.d.ts",
   "scripts": {
