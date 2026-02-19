@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android", "web"],
+  "apple": {
+    "modules": ["ExpoIosMovToMp4PickerModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.iosmovtomp4picker.ExpoIosMovToMp4PickerModule"]
+  }
+}
