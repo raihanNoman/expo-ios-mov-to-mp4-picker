@@ -1,15 +1,20 @@
-import { registerWebModule, NativeModule } from 'expo';
+import { registerWebModule, NativeModule } from "expo";
 
-import { ExpoIosMovToMp4PickerModuleEvents } from './ExpoIosMovToMp4Picker.types';
+import {
+  AudioVideoRes,
+  ExpoIosMovToMp4PickerModule,
+} from "./ExpoIosMovToMp4Picker.types";
 
-class ExpoIosMovToMp4PickerModule extends NativeModule<ExpoIosMovToMp4PickerModuleEvents> {
-  PI = Math.PI;
-  async setValueAsync(value: string): Promise<void> {
-    this.emit('onChange', { value });
-  }
-  hello() {
-    return 'Hello world! 👋';
+class ExpoIosMovToMp4PickerWeb
+  extends NativeModule<Record<never, never>>
+  implements ExpoIosMovToMp4PickerModule
+{
+  async pickVideoAsync(): Promise<AudioVideoRes> {
+    throw new Error("Expo ios mov to mp4 picker is not supported on web.");
   }
 }
 
-export default registerWebModule(ExpoIosMovToMp4PickerModule, 'ExpoIosMovToMp4PickerModule');
+export default registerWebModule(
+  ExpoIosMovToMp4PickerWeb,
+  "ExpoIosMovToMp4PickerModule",
+);

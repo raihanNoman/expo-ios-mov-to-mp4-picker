@@ -2,9 +2,9 @@ import UIKit
 import AVFoundation
 
 class VideoPickerDelegate: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
-    weak var module: ExpoMp4PickerModule?
+    weak var module: ExpoIosMovToMp4PickerModule?
 
-    init(module: ExpoMp4PickerModule) {
+    init(module: ExpoIosMovToMp4PickerModule) {
         self.module = module
     }
 
