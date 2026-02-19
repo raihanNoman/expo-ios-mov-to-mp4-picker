@@ -1,17 +1,25 @@
-import ExpoIosMovToMp4Picker from "expo-ios-mov-to-mp4-picker";
+import ExpoIosMovToMp4Picker, {
+  AudioVideoRes,
+} from "expo-ios-mov-to-mp4-picker";
 import { useState } from "react";
-import { Button, StyleSheet, View } from "react-native";
+import { Button, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function App() {
   const [loading, setLoading] = useState(false);
+  const [res, setRes] = useState<Partial<AudioVideoRes>>();
 
   async function onPress() {
     if (loading) return;
     try {
       setLoading(true);
-    } catch (e) {
+      console.log("launching...");
       const res = await ExpoIosMovToMp4Picker.pickVideoAsync();
+
+      console.log("✅", res);
+
+      setRes(res);
+    } catch (e) {
       console.log("err picking", { res });
     } finally {
       setLoading(false);
@@ -19,8 +27,9 @@ export default function App() {
   }
   return (
     <SafeAreaView style={styles.root}>
-      <View style={styles.preview} />
-      <Button title="Launch Picker" onPress={onPress} />
+      <Text>{res?.videoUri || res?.audioUri}</Text>
+
+      <Button title="Launch Photos" onPress={onPress} />
     </SafeAreaView>
   );
 }
