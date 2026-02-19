@@ -1,41 +1,37 @@
-import { useEvent } from "expo";
-import ExpoIosMovToMp4Picker, {
-  ExpoIosMovToMp4PickerView,
-} from "expo-ios-mov-to-mp4-picker";
-import { Button, ScrollView, Text, View } from "react-native";
+import ExpoIosMovToMp4Picker from "expo-ios-mov-to-mp4-picker";
+import { useState } from "react";
+import { Button, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function App() {
-  const onChangePayload = useEvent(ExpoIosMovToMp4Picker, "onChange");
+  const [loading, setLoading] = useState(false);
 
+  async function onPress() {
+    if (loading) return;
+    try {
+      setLoading(true);
+    } catch (e) {
+      const res = await ExpoIosMovToMp4Picker.pickVideoAsync();
+      console.log("err picking", { res });
+    } finally {
+      setLoading(false);
+    }
+  }
   return (
-    <SafeAreaView style={styles.container}>
-      <Button title="Launch Picker" />
+    <SafeAreaView style={styles.root}>
+      <View style={styles.preview} />
+      <Button title="Launch Picker" onPress={onPress} />
     </SafeAreaView>
   );
 }
-
-const styles = {
-  header: {
-    fontSize: 30,
-    margin: 20,
+const styles = StyleSheet.create({
+  preview: {
+    padding: 24,
+    borderRadius: 18,
+    height: 400,
+    width: 300,
+    backgroundColor: "#888",
+    paddingBottom: 24,
   },
-  groupHeader: {
-    fontSize: 20,
-    marginBottom: 20,
-  },
-  group: {
-    margin: 20,
-    backgroundColor: "#fff",
-    borderRadius: 10,
-    padding: 20,
-  },
-  container: {
-    flex: 1,
-    backgroundColor: "#eee",
-  },
-  view: {
-    flex: 1,
-    height: 200,
-  },
-};
+  root: { flex: 1, alignItems: "center", justifyContent: "center" },
+});
